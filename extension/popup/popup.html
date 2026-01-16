@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Processor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="settings-bar">
+      <button id="btn-theme" title="Toggle Theme">🌓</button>
+      <button id="btn-lang" title="Switch Language">EN/中</button>
+    </div>
+    <div class="container">
+      <h2 data-i18n="title">Image Tool</h2>
+
+      <!-- Mode Selection -->
+      <div class="mode-switch">
+        <button id="btn-cutout" class="active" data-i18n="mode_cutout">
+          Smart Cutout
+        </button>
+        <button id="btn-anime" data-i18n="mode_anime">Anime Style</button>
+        <button id="btn-watermark" data-i18n="mode_watermark">
+          Remove Watermark
+        </button>
+      </div>
+
+      <!-- Upload Area -->
+      <div id="drop-zone" class="upload-area">
+        <p data-i18n="upload_text">
+          Paste (Ctrl+V), Drag & Drop,<br />or Click to Upload
+        </p>
+        <input type="file" id="file-input" accept="image/*" hidden />
+      </div>
+
+      <!-- Preview Area -->
+      <div id="preview-container" class="hidden">
+        <div class="image-wrapper">
+          <img id="preview-img" src="" alt="Preview" />
+          <div id="loading-overlay" class="hidden">
+            <div class="spinner"></div>
+            <p data-i18n="processing">Processing...</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-process" class="primary-btn" data-i18n="btn_process">
+            Start Processing
+          </button>
+          <button
+            id="btn-download"
+            class="secondary-btn hidden"
+            data-i18n="btn_download"
+          >
+            Download Result
+          </button>
+          <button id="btn-reset" class="text-btn" data-i18n="btn_reset">
+            Reset
+          </button>
+        </div>
+
+        <!-- Format Selection for Download -->
+        <div id="format-select" class="hidden">
+          <span class="format-label" data-i18n="format_label">Format:</span>
+          <div class="format-options">
+            <label class="radio-label">
+              <input type="radio" name="format" value="png" checked />
+              <span>PNG</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="format" value="jpeg" />
+              <span>JPG</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="format" value="webp" />
+              <span>WEBP</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="error-msg" class="error hidden"></div>
+
+      <!-- Shortcut Hint -->
+      <div class="shortcut-hint" data-i18n="shortcut_hint">
+        Tip: Press Shift+E to toggle this popup
+      </div>
+    </div>
+    <div id="confetti-container"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
